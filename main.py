@@ -9,6 +9,8 @@ def main():
     line = ENTRY.strip()
     if "\n" in line or len(line.split()) > MAX_WORDS:
         raise ValueError("entry must be one sentence of at most 25 words")
+    if line.count(".") != 1 or not line.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
     out = Path("/output")
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(line, encoding="utf-8")
